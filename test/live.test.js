@@ -11,7 +11,7 @@ test('live deployment returns manifest', { skip: SKIP_LIVE ? 'SKIP_LIVE_TESTS=1'
 
   const manifest = await response.json();
   assert.equal(manifest.id, 'org.stremio.subsunacs');
-  assert.equal(manifest.version, '2.0.1');
+  assert.equal(manifest.version, '2.1.0');
   assert.ok(Array.isArray(manifest.resources));
 });
 
@@ -28,7 +28,7 @@ test('live deployment returns subtitles with stable base URL', { skip: SKIP_LIVE
 
   const url = new URL(first.url);
   assert.equal(url.origin, new URL(LIVE_URL).origin);
-  assert.match(url.pathname, /^\/subtitle\/(subsunacs|subsab)\/\d+\.srt$/);
+  assert.match(url.pathname, /^\/subtitle\/(subsunacs|subsab|opensubtitles)\/\d+\.srt$/);
 });
 
 test('live deployment returns subtitles with provider prefixes', { skip: SKIP_LIVE ? 'SKIP_LIVE_TESTS=1' : false }, async () => {
@@ -43,21 +43,11 @@ test('live deployment returns subtitles with provider prefixes', { skip: SKIP_LI
   // Note: yavka is disabled due to Cloudflare protection
   const hasProviderPrefix = payload.subtitles.some(sub =>
     sub.title && (
-      sub.title.startsWith('[Subsunacs]') ||
+      sub.title.startsWith('[OpenSubtitles]') ||
       sub.title.startsWith('[SubsSab]')
     )
   );
   assert.ok(hasProviderPrefix, 'At least one subtitle should have a provider prefix');
-});
-
-test('live deployment serves an SRT file from subsunacs', { skip: SKIP_LIVE ? 'SKIP_LIVE_TESTS=1' : false }, async () => {
-  // Use the new URL pattern: /subtitle/:provider/:id.srt
-  const response = await liveFetch(`${LIVE_URL}/subtitle/subsunacs/94087.srt`);
-  assert.equal(response.status, 200);
-  assert.match(response.headers.get('content-type') || '', /subrip/i);
-
-  const text = await response.text();
-  assert.match(text, /\d+\s*\n\d{2}:\d{2}:\d{2},\d{3} --> \d{2}:\d{2}:\d{2},\d{3}/);
 });
 
 test('live deployment rejects invalid provider', { skip: SKIP_LIVE ? 'SKIP_LIVE_TESTS=1' : false }, async () => {
@@ -77,13 +67,13 @@ test('live health check returns providers list', { skip: SKIP_LIVE ? 'SKIP_LIVE_
   const data = await response.json();
   assert.equal(data.status, 'ok');
   assert.ok(Array.isArray(data.providers));
-  assert.ok(data.providers.includes('subsunacs'));
+  assert.ok(data.providers.includes('subsab'));
   // Note: yavka is disabled due to Cloudflare protection
   assert.ok(data.providers.includes('subsab'));
 });
 
-test('live installation page displays v2.0.1', {skip: SKIP_LIVE}, async () => {
+test('live installation page displays v2.1.0', {skip: SKIP_LIVE}, async () => {
   const response = await liveFetch(`${LIVE_URL}/`);
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /v2\.0\.1/);
+  assert.match(await response.text(), /v2\.1\.0/);
 });

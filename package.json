@@ -1,7 +1,7 @@
 {
   "name": "subsunacs-stremio-addon",
-  "version": "2.0.1",
-  "description": "Stremio addon for Bulgarian subtitles from subsunacs.net",
+  "version": "2.1.0",
+  "description": "Stremio addon for Bulgarian subtitles from subs.sab.bz",
   "license": "MIT",
   "author": "",
   "type": "commonjs",

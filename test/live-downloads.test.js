@@ -17,7 +17,7 @@ for (const [title, type, id] of scenarios) {
     const payload = await listing.json();
     assert.ok(payload.subtitles?.length > 0, 'Expected available subtitles');
     console.log(JSON.stringify({ scenario: title, count: payload.subtitles.length, providers: [...new Set(payload.subtitles.map(s => s.id.split('-')[0]))] }));
-    for (const provider of ['subsunacs', 'subsab']) {
+    for (const provider of ['subsab', 'opensubtitles']) {
       const candidates = payload.subtitles.filter(s => s.id.startsWith(`${provider}-`)).slice(0, 2);
       assert.ok(candidates.length > 0, `Expected a result from ${provider}`);
       for (const subtitle of candidates) {

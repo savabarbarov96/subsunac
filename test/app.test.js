@@ -56,7 +56,7 @@ test('manifest and health preserve addon identity and expose the release version
   const request = await withApp(t);
   const manifest = await (await request(`/manifest.json`)).json();
   assert.equal(manifest.id, 'org.stremio.subsunacs');
-  assert.equal(manifest.version, '2.0.1');
+  assert.equal(manifest.version, '2.1.0');
   assert.equal((await (await request(`/health`)).json()).version, manifest.version);
 });
 
@@ -71,7 +71,7 @@ test('installation page displays the same version as the manifest', async t => {
   const request = await withApp(t);
   const response = await request('/');
   assert.equal(response.status, 200);
-  assert.match(await response.text(), /v2\.0\.1/);
+  assert.match(await response.text(), /v2\.1\.0/);
 });
 
 // Exercise the exported production entrypoint, not just the application factory.
@@ -82,9 +82,9 @@ test('Vercel entrypoint exports the app and serves original public paths', async
     assert.equal(response.status, 200);
     if (path === '/') {
       assert.match(response.headers.get('content-type'), /html/);
-      assert.match(await response.text(), /v2\.0\.1/);
+      assert.match(await response.text(), /v2\.1\.0/);
     } else {
-      assert.equal((await response.json()).version, '2.0.1');
+      assert.equal((await response.json()).version, '2.1.0');
     }
   }
 });

@@ -1,8 +1,16 @@
 # Bulgarian Subtitles — Stremio addon
 
-Bulgarian subtitles for movies and series from [Subsunacs](https://subsunacs.net/) and [SubsSab](http://subs.sab.bz/).
+Bulgarian subtitles for movies and series from [SubsSab](http://subs.sab.bz/).
 
 Install using `https://subsunac.vercel.app/manifest.json`. The addon ID and installation URL stay the same across updates. Yavka remains disabled because its bot protection blocks server-side requests.
+
+## Release 2.1.0
+
+Auto-sync: when the player sends a filename or video hash, the addon picks an English OpenSubtitles file timed for that video and shifts the Bulgarian cues to match (constant offset, plus 25/23.976 fps stretch). It changes nothing unless the match is clear. Scenes added or removed between cuts are not handled. OpenSubtitles is also a second Bulgarian source.
+
+## Release 2.0.2
+
+Subsunacs is no longer searched. It added a browser verification check, and server-side downloads now receive headers with no file, which Stremio reports as a failure to load subtitles. The addon does not work around that check.
 
 ## Release 2.0.1
 
@@ -48,7 +56,7 @@ Downloads are limited to 20 MiB and 25 seconds across up to five redirects. Arch
 
 ## Release checks
 
-CI runs offline tests and local live provider tests before promotion. Validate a Vercel preview, then deploy the tested commit to the existing production project. Run production live tests after deployment and confirm the manifest reports `2.0.1`. PC/TV playback acceptance is a separate manual check; successful HTTP downloads do not prove device playback or subtitle synchronization.
+CI runs offline tests and local live provider tests before promotion. Validate a Vercel preview, then deploy the tested commit to the existing production project. Run production live tests after deployment and confirm the manifest reports `2.1.0`. PC/TV playback acceptance is a separate manual check; successful HTTP downloads do not prove device playback or subtitle synchronization.
 
 ## License
 
